@@ -1,0 +1,25 @@
+#test
+
+#!/bin/bash
+
+# Anzahl der Zeilen und Spalten definieren (statt tput)
+ROWS=20
+COLUMNS=50
+ITERATIONS=100   # Anzahl der "Frames", sonst endlos
+
+# Funktion zum zufälligen Zeichen
+rand_char() {
+  printf "\\$(printf %03o $((RANDOM%93+33)))"
+}
+
+# Matrix-Loop
+for ((frame=1; frame<=ITERATIONS; frame++)); do
+  line=""
+  for ((i=1; i<=COLUMNS; i++)); do
+    # Zufällige Zeichen pro Spalte
+    line+=$(rand_char)
+  done
+  echo "$line"
+  sleep 0.05
+done
+
